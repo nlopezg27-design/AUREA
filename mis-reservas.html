@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Reservas | AUREA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="top-bar">
+      <div class="page-title">
+        <h1>Mis reservas</h1>
+        <p>Gestiona el historial y estado de tus solicitudes</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn-add" onclick="navigateTo('nueva-reserva.html')">
+          <i data-lucide="plus" width="16" height="16"></i> Nueva reserva
+        </button>
+        <button class="icon-btn" onclick="showToast('🔔 Notificaciones')">
+          <i data-lucide="bell" width="20" height="20"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="breadcrumb">
+      <a href="./dashboard.html">Inicio</a>
+      <span>/</span>
+      <span class="current">Mis Reservas</span>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="stats-row">
+      <div class="stat-card" onclick="ReservasManager.filtrar('aprobadas')">
+        <div class="stat-icon teal"><i data-lucide="check-circle" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number" id="stat-aprobadas">0</div>
+          <div class="stat-label">Aprobadas</div>
+        </div>
+      </div>
+      <div class="stat-card" onclick="ReservasManager.filtrar('pendientes')">
+        <div class="stat-icon amber"><i data-lucide="clock" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number" id="stat-pendientes">0</div>
+          <div class="stat-label">Pendientes</div>
+        </div>
+      </div>
+      <div class="stat-card" onclick="ReservasManager.filtrar('todas')">
+        <div class="stat-icon green"><i data-lucide="calendar-check" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number" id="stat-todas">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+      </div>
+      <div class="stat-card" onclick="ReservasManager.filtrar('canceladas')">
+        <div class="stat-icon red"><i data-lucide="x-circle" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number" id="stat-canceladas">0</div>
+          <div class="stat-label">Canceladas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filters-bar">
+      <div class="search-wrapper">
+        <i data-lucide="search"></i>
+        <input type="text" class="search-input" id="searchReservas" placeholder="Buscar por recurso o curso..." oninput="ReservasManager.renderizar()">
+      </div>
+      <span class="filter-pill active" data-filter="todas" onclick="ReservasManager.filtrar('todas')">Todas</span>
+      <span class="filter-pill" data-filter="aprobadas" onclick="ReservasManager.filtrar('aprobadas')">Aprobadas</span>
+      <span class="filter-pill" data-filter="pendientes" onclick="ReservasManager.filtrar('pendientes')">Pendientes</span>
+      <span class="filter-pill" data-filter="canceladas" onclick="ReservasManager.filtrar('canceladas')">Canceladas</span>
+    </div>
+
+    <!-- Tabla de reservas -->
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Curso / Motivo</th>
+              <th>Fecha</th>
+              <th>Horario</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="reservasTableBody">
+            <!-- Se llena dinámicamente -->
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div class="pagination-info">
+          Mostrando <strong id="reservasShowing">0–0</strong> de <strong id="reservasTotal">0</strong> reservas
+        </div>
+        <div class="pagination-btns">
+          <button class="page-btn" disabled><i data-lucide="chevron-left" width="14" height="14"></i></button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn" disabled><i data-lucide="chevron-right" width="14" height="14"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de cancelación -->
+    <div class="modal-overlay" id="cancelModal">
+      <div class="modal">
+        <div style="width: 50px; height: 50px; border-radius: 50%; background: #fef2f2; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #ef4444;">
+          <i data-lucide="alert-triangle" width="24" height="24"></i>
+        </div>
+        <h3>Cancelar reserva</h3>
+        <p>¿Estás seguro de que deseas cancelar la reserva de <strong id="modalResource">-</strong> para el <strong id="modalDate">-</strong>? Esta acción no se puede deshacer.</p>
+        <div class="modal-actions">
+          <button class="btn-modal-cancel" onclick="ReservasManager.cerrarModal()">Mantener reserva</button>
+          <button class="btn-modal-confirm" id="btnConfirmarCancelacion" style="background: #ef4444;">Sí, cancelar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    // ============================================
+    // MIS RESERVAS - Lógica de gestión
+    // ============================================
+
+    const ReservasManager = {
+      currentFilter: 'todas',
+      reservaToCancel: null,
+
+      init() {
+        this.renderizar();
+        this.setupModalEvents();
+      },
+
+      filtrar(filter) {
+        this.currentFilter = filter;
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        document.querySelector(`[data-filter="${filter}"]`).classList.add('active');
+        this.renderizar();
+      },
+
+      renderizar() {
+        const searchTerm = document.getElementById('searchReservas').value.toLowerCase();
+        let reservas = [...STORE.reservas];
+
+        // Aplicar filtro
+        if (this.currentFilter !== 'todas') {
+          reservas = reservas.filter(r => {
+            if (this.currentFilter === 'aprobadas') return r.estado === 'aprobada';
+            if (this.currentFilter === 'pendientes') return r.estado === 'pendiente';
+            if (this.currentFilter === 'canceladas') return r.estado === 'cancelada';
+            return true;
+          });
+        }
+
+        // Aplicar búsqueda
+        if (searchTerm) {
+          reservas = reservas.filter(r =>
+            r.recursoNombre.toLowerCase().includes(searchTerm) ||
+            r.curso.toLowerCase().includes(searchTerm) ||
+            r.motivo.toLowerCase().includes(searchTerm)
+          );
+        }
+
+        // Actualizar estadísticas
+        const todas = STORE.reservas;
+        document.getElementById('stat-aprobadas').textContent = todas.filter(r => r.estado === 'aprobada').length;
+        document.getElementById('stat-pendientes').textContent = todas.filter(r => r.estado === 'pendiente').length;
+        document.getElementById('stat-todas').textContent = todas.length;
+        document.getElementById('stat-canceladas').textContent = todas.filter(r => r.estado === 'cancelada').length;
+
+        // Actualizar tabla
+        const tbody = document.getElementById('reservasTableBody');
+        document.getElementById('reservasShowing').textContent = `1–${reservas.length}`;
+        document.getElementById('reservasTotal').textContent = reservas.length;
+
+        const badgeClasses = {
+          aprobada: 'badge-success',
+          pendiente: 'badge-warning',
+          cancelada: 'badge-danger'
+        };
+
+        if (reservas.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                <i data-lucide="inbox" width="32" height="32" style="margin-bottom: 0.5rem; opacity: 0.3;"></i>
+                <p>No se encontraron reservas</p>
+              </td>
+            </tr>
+          `;
+        } else {
+          tbody.innerHTML = reservas.map(r => `
+            <tr>
+              <td>
+                <div class="resource-cell">
+                  <div class="resource-icon-small">
+                    <i data-lucide="box" width="16" height="16"></i>
+                  </div>
+                  <strong>${r.recursoNombre}</strong>
+                </div>
+              </td>
+              <td>
+                <div>${r.curso}</div>
+                <small style="color: var(--text-muted);">${r.motivo}</small>
+              </td>
+              <td>${formatDate(r.fecha)}</td>
+              <td>${r.horaInicio} – ${r.horaFin}</td>
+              <td>
+                <span class="badge ${badgeClasses[r.estado]}">
+                  <span class="badge-dot"></span>
+                  ${capitalize(r.estado)}
+                </span>
+              </td>
+              <td>
+                <div class="action-btns">
+                  ${r.estado === 'pendiente' ? `
+                    <button class="btn-sm btn-sm-danger" onclick="ReservasManager.abrirModalCancelacion(${r.id})">
+                      <i data-lucide="x" width="12" height="12"></i> Cancelar
+                    </button>
+                  ` : ''}
+                  <button class="btn-sm btn-sm-outline" onclick="ReservasManager.verDetalle(${r.id})">
+                    <i data-lucide="eye" width="12" height="12"></i> Ver
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        if (window.lucide) lucide.createIcons();
+      },
+
+      abrirModalCancelacion(id) {
+        this.reservaToCancel = id;
+        const reserva = STORE.reservas.find(r => r.id === id);
+        if (reserva) {
+          document.getElementById('modalResource').textContent = reserva.recursoNombre;
+          document.getElementById('modalDate').textContent = formatDate(reserva.fecha);
+          document.getElementById('cancelModal').classList.add('active');
+        }
+      },
+
+      cerrarModal() {
+        document.getElementById('cancelModal').classList.remove('active');
+        this.reservaToCancel = null;
+      },
+
+      confirmarCancelacion() {
+        if (this.reservaToCancel) {
+          STORE.cancelReserva(this.reservaToCancel);
+          showToast('❌ Reserva cancelada', 'error');
+          this.cerrarModal();
+          this.renderizar();
+        }
+      },
+
+      verDetalle(id) {
+        const reserva = STORE.reservas.find(r => r.id === id);
+        if (reserva) {
+          showToast(`📋 Reserva #${reserva.id}: ${reserva.recursoNombre} - ${reserva.curso}`, 'info');
+        }
+      },
+
+      setupModalEvents() {
+        document.getElementById('cancelModal').addEventListener('click', function(e) {
+          if (e.target === this) ReservasManager.cerrarModal();
+        });
+        
+        document.getElementById('btnConfirmarCancelacion').addEventListener('click', () => {
+          ReservasManager.confirmarCancelacion();
+        });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      ReservasManager.init();
+    });
+  </script>
+</body>
+</html>

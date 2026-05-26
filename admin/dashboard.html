@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin | AUREA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <aside class="sidebar admin-theme" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="top-bar">
+      <div class="page-title">
+        <h1>Panel de Administración 
+          <span class="admin-badge">
+            <i data-lucide="shield" width="12" height="12"></i> Admin
+          </span>
+        </h1>
+        <p>Vista general del sistema AUREA</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="showToast('🔔 7 notificaciones pendientes')">
+          <i data-lucide="bell" width="20" height="20"></i>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="showToast('⚙️ Configuración del sistema')">
+          <i data-lucide="settings" width="20" height="20"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Estadísticas generales -->
+    <div class="stats-row">
+      <div class="stat-card" onclick="navigateTo('recursos.html')">
+        <div class="stat-icon purple"><i data-lucide="box" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number" id="stat-recursos">0</div>
+          <div class="stat-label">Recursos totales</div>
+        </div>
+      </div>
+      <div class="stat-card" onclick="navigateTo('reservas.html')">
+        <div class="stat-icon teal"><i data-lucide="calendar-check" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number" id="stat-reservas">0</div>
+          <div class="stat-label">Reservas totales</div>
+        </div>
+      </div>
+      <div class="stat-card" onclick="navigateTo('catedraticos.html')">
+        <div class="stat-icon amber"><i data-lucide="users" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number" id="stat-catedraticos">0</div>
+          <div class="stat-label">Catedráticos</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon red"><i data-lucide="alert-triangle" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number" id="stat-conflictos">0</div>
+          <div class="stat-label">Conflictos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Últimas reservas -->
+    <div class="table-card">
+      <div class="table-header">
+        <h3>
+          <i data-lucide="clock" width="19" height="19" style="color: var(--admin-accent);"></i>
+          Últimas reservas
+        </h3>
+        <button class="btn-add admin-btn" onclick="navigateTo('reservas.html')">Ver todas</button>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Catedrático</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="adminDashboardTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Acciones rápidas -->
+    <div class="stats-row" style="margin-top: 1.5rem;">
+      <div class="stat-card" onclick="navigateTo('recursos.html')">
+        <div class="stat-icon purple"><i data-lucide="plus-circle" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number">Nuevo</div>
+          <div class="stat-label">Agregar recurso</div>
+        </div>
+      </div>
+      <div class="stat-card" onclick="if(confirm('¿Reiniciar todos los datos a valores por defecto?')) { STORE.reset(); location.reload(); }">
+        <div class="stat-icon red"><i data-lucide="rotate-ccw" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number">Reset</div>
+          <div class="stat-label">Reiniciar datos</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

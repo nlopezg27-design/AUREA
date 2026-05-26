@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Catedráticos | AUREA Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <aside class="sidebar admin-theme" id="sidebar"></aside>
+
+  <main class="main" id="catedraticosView">
+    <div class="top-bar">
+      <div class="page-title">
+        <h1>Gestión de Catedráticos 
+          <span class="admin-badge"><i data-lucide="shield" width="12" height="12"></i> Admin</span>
+        </h1>
+        <p>Administra los usuarios con rol catedrático</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn-add admin-btn" onclick="AdminManager.abrirModalCatedratico()">
+          <i data-lucide="user-plus" width="16" height="16"></i> Nuevo catedrático
+        </button>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <div class="search-wrapper">
+        <i data-lucide="search"></i>
+        <input type="text" class="search-input" placeholder="Buscar catedrático...">
+      </div>
+      <span class="filter-pill active" data-filter="todos">Todos</span>
+      <span class="filter-pill" data-filter="activos">Activos</span>
+      <span class="filter-pill" data-filter="inactivos">Inactivos</span>
+    </div>
+
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Catedrático</th>
+              <th>Correo</th>
+              <th>Google ID</th>
+              <th>Fecha Registro</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="catedraticosTableBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div class="pagination-info">
+          Mostrando <strong id="catedraticosShowing">0–0</strong> de <strong id="catedraticosTotal">0</strong> catedráticos
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para catedrático -->
+    <div class="modal-overlay" id="catedraticoModal">
+      <div class="modal">
+        <h3 id="catedraticoModalTitle">Nuevo Catedrático</h3>
+        <p class="subtitle">Ingrese los datos del catedrático</p>
+        
+        <input type="hidden" id="catedraticoId">
+        
+        <div class="form-group">
+          <label class="form-label">Nombre completo *</label>
+          <input type="text" class="form-input" id="catedraticoNombre" placeholder="Ej: Dr. Juan Pérez">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Correo electrónico *</label>
+          <input type="email" class="form-input" id="catedraticoEmail" placeholder="Ej: juan.perez@universidad.edu">
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn-modal-cancel" onclick="AdminManager.cerrarModalCatedratico()">Cancelar</button>
+          <button class="btn-modal-confirm" onclick="AdminManager.guardarCatedratico()">Guardar catedrático</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

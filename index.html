@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Préstamos</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Overlay para móvil -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Se carga dinámicamente desde components/sidebar.html -->
+        </aside>
+        
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header" id="mainHeader">
+                <!-- Se carga dinámicamente desde components/header.html -->
+            </header>
+            
+            <!-- Contenido -->
+            <div class="content-wrapper">
+                <!-- Bienvenida -->
+                <div class="welcome-section">
+                    <h1>¡Bienvenido al Sistema!</h1>
+                    <p>Panel de control para la gestión de recursos académicos</p>
+                </div>
+                
+                <!-- Tarjetas de estadísticas -->
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Recursos Totales</div>
+                                <div class="card-value">156</div>
+                            </div>
+                            <div class="card-icon teal">📦</div>
+                        </div>
+                        <div class="card-description">
+                            ↑ 12% este mes
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Reservas Activas</div>
+                                <div class="card-value">23</div>
+                            </div>
+                            <div class="card-icon blue">📋</div>
+                        </div>
+                        <div class="card-description">
+                            5 pendientes de devolución
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Catedráticos</div>
+                                <div class="card-value">34</div>
+                            </div>
+                            <div class="card-icon green">👨‍🏫</div>
+                        </div>
+                        <div class="card-description">
+                            3 nuevos este semestre
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Préstamos Hoy</div>
+                                <div class="card-value">8</div>
+                            </div>
+                            <div class="card-icon orange">📅</div>
+                        </div>
+                        <div class="card-description">
+                            ↑ 20% vs ayer
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Últimas Reservas -->
+                <div class="card" style="margin-top: 2rem;">
+                    <div class="card-header">
+                        <h3 class="card-title">Últimas Reservas</h3>
+                        <a href="#" style="color: var(--primary); text-decoration: none; font-size: 0.875rem;">Ver todas →</a>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Recurso</th>
+                                <th>Solicitante</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Proyector Epson X200</td>
+                                <td>María García</td>
+                                <td>2024-01-15</td>
+                                <td><span class="status-badge active">Activo</span></td>
+                            </tr>
+                            <tr>
+                                <td>Laptop Dell Latitude</td>
+                                <td>Carlos López</td>
+                                <td>2024-01-14</td>
+                                <td><span class="status-badge pending">Pendiente</span></td>
+                            </tr>
+                            <tr>
+                                <td>Libro Matemáticas Avanzadas</td>
+                                <td>Ana Martínez</td>
+                                <td>2024-01-10</td>
+                                <td><span class="status-badge overdue">Vencido</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

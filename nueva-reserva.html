@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva Reserva | AUREA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/formulario.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="top-bar">
+      <div class="page-title">
+        <h1>Nueva reserva</h1>
+        <p>Completa el formulario para solicitar un recurso</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="showToast('🔔 Notificaciones')">
+          <i data-lucide="bell" width="20" height="20"></i>
+        </button>
+        <button class="icon-btn" onclick="showToast('⚙️ Configuración')">
+          <i data-lucide="settings" width="20" height="20"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="breadcrumb">
+      <a href="dashboard.html">Inicio</a>
+      <span>/</span>
+      <span class="current">Nueva Reserva</span>
+    </div>
+
+    <div class="form-layout">
+      <!-- Formulario principal -->
+      <div class="form-card">
+        <h2>
+          <i data-lucide="file-text" width="21" height="21" style="color: #008080;"></i>
+          Detalles de la reserva
+        </h2>
+        <p class="subtitle">Todos los campos marcados con * son obligatorios</p>
+
+        <input type="hidden" id="formReservaId">
+
+        <!-- Recurso -->
+        <div class="form-group">
+          <label class="form-label">Recurso <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <i data-lucide="box"></i>
+            <select class="form-select" id="formRecurso" onchange="FormManager.actualizarResumen()">
+              <option value="">Seleccionar recurso...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Curso -->
+          <div class="form-group">
+            <label class="form-label">Curso <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i data-lucide="book-open"></i>
+              <select class="form-select" id="formCurso" onchange="FormManager.actualizarResumen()">
+                <option value="">Seleccionar curso...</option>
+                <option value="Química Orgánica I">Química Orgánica I</option>
+                <option value="Bioquímica Avanzada">Bioquímica Avanzada</option>
+                <option value="Farmacología">Farmacología</option>
+                <option value="Física Experimental">Física Experimental</option>
+                <option value="Matemáticas Aplicadas">Matemáticas Aplicadas</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Motivo -->
+          <div class="form-group">
+            <label class="form-label">Motivo <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i data-lucide="tag"></i>
+              <select class="form-select" id="formMotivo" onchange="FormManager.actualizarResumen()">
+                <option value="">Seleccionar motivo...</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Fecha -->
+          <div class="form-group">
+            <label class="form-label">Fecha <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i data-lucide="calendar"></i>
+              <input type="date" class="form-input" id="formFecha" onchange="FormManager.actualizarResumen()">
+            </div>
+          </div>
+
+          <!-- Horario -->
+          <div class="form-group">
+            <label class="form-label">Horario <span class="required">*</span></label>
+            <div class="row" style="grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+              <div class="input-wrapper">
+                <i data-lucide="clock" style="left: 12px; width: 15px; height: 15px;"></i>
+                <select class="form-select" style="padding-left: 2rem; font-size: 0.82rem;" id="formHoraInicio" onchange="FormManager.actualizarResumen()">
+                  <option value="">Inicio</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <i data-lucide="clock" style="left: 12px; width: 15px; height: 15px;"></i>
+                <select class="form-select" style="padding-left: 2rem; font-size: 0.82rem;" id="formHoraFin" onchange="FormManager.actualizarResumen()">
+                  <option value="">Fin</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comentarios -->
+        <div class="form-group">
+          <label class="form-label">Comentarios adicionales</label>
+          <textarea class="form-textarea" id="formComentarios" placeholder="Ej: Necesito el proyector configurado con antelación..." oninput="FormManager.actualizarResumen()"></textarea>
+        </div>
+      </div>
+
+      <!-- Resumen lateral -->
+      <div class="summary-card">
+        <h3>
+          <i data-lucide="clipboard-check" width="19" height="19" style="color: #008080;"></i>
+          Resumen de reserva
+        </h3>
+        <div class="summary-item">
+          <span class="label">Recurso</span>
+          <span class="value" id="sumRecurso">-</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Curso</span>
+          <span class="value" id="sumCurso">-</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Motivo</span>
+          <span class="value" id="sumMotivo">-</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Fecha</span>
+          <span class="value" id="sumFecha">-</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Horario</span>
+          <span class="value" id="sumHorario">-</span>
+        </div>
+        <div class="summary-total">
+          <span>Estado</span>
+          <span id="sumEstado" style="color: #f59e0b; display: flex; align-items: center; gap: 0.3rem;">
+            <span style="width: 7px; height: 7px; background: #f59e0b; border-radius: 50%;"></span>
+            Pendiente
+          </span>
+        </div>
+        <button class="btn-submit" id="btnConfirmarReserva" onclick="FormManager.confirmarReserva()">
+          <i data-lucide="send" width="17" height="17"></i>
+          Confirmar reserva
+        </button>
+        <button class="btn-outline" onclick="FormManager.limpiarFormulario()">
+          <i data-lucide="rotate-ccw" width="15" height="15"></i>
+          Limpiar formulario
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    // ============================================
+    // FORMULARIO - Lógica de reserva
+    // ============================================
+
+    const FormManager = {
+      init() {
+        this.cargarRecursos();
+        this.cargarMotivos();
+        this.cargarHoras();
+        this.cargarRecursoDesdeURL();
+        this.setFechaMinima();
+      },
+
+      cargarRecursos() {
+        const select = document.getElementById('formRecurso');
+        STORE.recursos.filter(r => r.activo).forEach(r => {
+          const option = document.createElement('option');
+          option.value = r.id;
+          option.textContent = r.nombre;
+          select.appendChild(option);
+        });
+      },
+
+      cargarMotivos() {
+        const select = document.getElementById('formMotivo');
+        STORE.motivos.forEach(m => {
+          const option = document.createElement('option');
+          option.value = m;
+          option.textContent = m;
+          select.appendChild(option);
+        });
+      },
+
+      cargarHoras() {
+        const horas = ['07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+        const inicio = document.getElementById('formHoraInicio');
+        const fin = document.getElementById('formHoraFin');
+
+        horas.forEach(h => {
+          inicio.innerHTML += `<option value="${h}">${h}</option>`;
+          fin.innerHTML += `<option value="${h}">${h}</option>`;
+        });
+      },
+
+      cargarRecursoDesdeURL() {
+        const recursoId = getUrlParam('recurso');
+        if (recursoId) {
+          document.getElementById('formRecurso').value = recursoId;
+          const recurso = STORE.getRecursoById(recursoId);
+          if (recurso) {
+            showToast(`📦 Recurso seleccionado: ${recurso.nombre}`, 'info');
+          }
+          this.actualizarResumen();
+        }
+      },
+
+      setFechaMinima() {
+        const fechaInput = document.getElementById('formFecha');
+        fechaInput.min = getTodayDate();
+      },
+
+      actualizarResumen() {
+        const recursoId = document.getElementById('formRecurso').value;
+        const curso = document.getElementById('formCurso').value;
+        const motivo = document.getElementById('formMotivo').value;
+        const fecha = document.getElementById('formFecha').value;
+        const horaInicio = document.getElementById('formHoraInicio').value;
+        const horaFin = document.getElementById('formHoraFin').value;
+
+        const recurso = STORE.getRecursoById(recursoId);
+
+        document.getElementById('sumRecurso').textContent = recurso ? recurso.nombre : '-';
+        document.getElementById('sumCurso').textContent = curso || '-';
+        document.getElementById('sumMotivo').textContent = motivo || '-';
+        document.getElementById('sumFecha').textContent = fecha ? formatDate(fecha) : '-';
+        document.getElementById('sumHorario').textContent = (horaInicio && horaFin) ? `${horaInicio} – ${horaFin}` : '-';
+      },
+
+      validarFormulario() {
+        const campos = [
+          { id: 'formRecurso', nombre: 'Recurso' },
+          { id: 'formCurso', nombre: 'Curso' },
+          { id: 'formMotivo', nombre: 'Motivo' },
+          { id: 'formFecha', nombre: 'Fecha' },
+          { id: 'formHoraInicio', nombre: 'Hora de inicio' },
+          { id: 'formHoraFin', nombre: 'Hora de fin' }
+        ];
+
+        for (const campo of campos) {
+          const elemento = document.getElementById(campo.id);
+          if (!elemento.value) {
+            showToast(`❌ ${campo.nombre} es obligatorio`, 'error');
+            elemento.focus();
+            return false;
+          }
+        }
+
+        const horaInicio = document.getElementById('formHoraInicio').value;
+        const horaFin = document.getElementById('formHoraFin').value;
+        if (horaInicio >= horaFin) {
+          showToast('❌ La hora de fin debe ser posterior a la de inicio', 'error');
+          return false;
+        }
+
+        return true;
+      },
+
+      confirmarReserva() {
+        if (!this.validarFormulario()) return;
+
+        const recursoId = document.getElementById('formRecurso').value;
+        const recurso = STORE.getRecursoById(recursoId);
+
+        const reserva = {
+          recursoId: parseInt(recursoId),
+          recursoNombre: recurso.nombre,
+          curso: document.getElementById('formCurso').value,
+          motivo: document.getElementById('formMotivo').value,
+          fecha: document.getElementById('formFecha').value,
+          horaInicio: document.getElementById('formHoraInicio').value,
+          horaFin: document.getElementById('formHoraFin').value,
+          comentarios: document.getElementById('formComentarios').value,
+          usuario: 'Dra. Carmen Ruiz'
+        };
+
+        const nuevaReserva = STORE.addReserva(reserva);
+        showToast('✅ Reserva creada exitosamente', 'success');
+
+        // Redirigir a mis reservas después de 1 segundo
+        setTimeout(() => {
+          window.location.href = 'mis-reservas.html';
+        }, 1000);
+      },
+
+      limpiarFormulario() {
+        document.getElementById('formRecurso').value = '';
+        document.getElementById('formCurso').value = '';
+        document.getElementById('formMotivo').value = '';
+        document.getElementById('formFecha').value = '';
+        document.getElementById('formHoraInicio').value = '';
+        document.getElementById('formHoraFin').value = '';
+        document.getElementById('formComentarios').value = '';
+        this.actualizarResumen();
+        showToast('🧹 Formulario limpiado', 'info');
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      FormManager.init();
+    });
+  </script>
+</body>
+</html>

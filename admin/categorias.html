@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorías y Motivos | AUREA Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <aside class="sidebar admin-theme" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="top-bar">
+      <div class="page-title">
+        <h1>Categorías y Motivos 
+          <span class="admin-badge"><i data-lucide="shield" width="12" height="12"></i> Admin</span>
+        </h1>
+        <p>Administra categorías de recursos y motivos de reserva</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn-add admin-btn" onclick="AdminManager.abrirModalCategoria()">
+          <i data-lucide="plus" width="16" height="16"></i> Nueva categoría
+        </button>
+        <button class="btn-add admin-btn" onclick="AdminManager.abrirModalMotivo()" style="margin-left: 0.5rem;">
+          <i data-lucide="tag" width="16" height="16"></i> Nuevo motivo
+        </button>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+      <!-- Categorías -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>
+            <i data-lucide="folder-tree" width="18" height="18" style="color: var(--admin-accent);"></i>
+            Categorías de Recursos
+          </h3>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Recursos</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="categoriasTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Motivos -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>
+            <i data-lucide="tag" width="18" height="18" style="color: var(--admin-accent);"></i>
+            Motivos de Reserva
+          </h3>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Reservas</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="motivosTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para categoría -->
+    <div class="modal-overlay" id="categoriaModal">
+      <div class="modal">
+        <h3 id="categoriaModalTitle">Nueva Categoría</h3>
+        <p class="subtitle">Ingrese los datos de la categoría</p>
+        
+        <input type="hidden" id="categoriaId">
+        
+        <div class="form-group">
+          <label class="form-label">Nombre de la categoría *</label>
+          <input type="text" class="form-input" id="categoriaNombre" placeholder="Ej: Laboratorio">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Descripción</label>
+          <input type="text" class="form-input" id="categoriaDescripcion" placeholder="Ej: Espacios de práctica">
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn-modal-cancel" onclick="AdminManager.cerrarModalCategoria()">Cancelar</button>
+          <button class="btn-modal-confirm" onclick="AdminManager.guardarCategoria()">Guardar categoría</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

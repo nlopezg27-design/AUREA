@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Recursos | AUREA Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <aside class="sidebar admin-theme" id="sidebar"></aside>
+
+  <main class="main" id="recursosView">
+    <div class="top-bar">
+      <div class="page-title">
+        <h1>Gestión de Recursos 
+          <span class="admin-badge"><i data-lucide="shield" width="12" height="12"></i> Admin</span>
+        </h1>
+        <p>Administra el catálogo de recursos disponibles</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn-add admin-btn" onclick="AdminManager.abrirModalRecurso()">
+          <i data-lucide="plus" width="16" height="16"></i> Nuevo recurso
+        </button>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <div class="search-wrapper">
+        <i data-lucide="search"></i>
+        <input type="text" class="search-input" placeholder="Buscar recurso...">
+      </div>
+      <span class="filter-pill active" data-filter="todos">Todos</span>
+      <span class="filter-pill" data-filter="laboratorio">Laboratorios</span>
+      <span class="filter-pill" data-filter="auditorio">Auditorios</span>
+      <span class="filter-pill" data-filter="equipo">Equipos</span>
+    </div>
+
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Categoría</th>
+              <th>Capacidad</th>
+              <th>Ubicación</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="recursosTableBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div class="pagination-info">
+          Mostrando <strong id="recursosShowing">0–0</strong> de <strong id="recursosTotal">0</strong> recursos
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para recurso -->
+    <div class="modal-overlay" id="recursoModal">
+      <div class="modal">
+        <h3 id="recursoModalTitle">Nuevo Recurso</h3>
+        <p class="subtitle">Completa la información del recurso</p>
+        
+        <input type="hidden" id="recursoId">
+        
+        <div class="form-group">
+          <label class="form-label">Nombre del recurso *</label>
+          <input type="text" class="form-input" id="recursoNombre" placeholder="Ej: Lab. Química 104">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Categoría *</label>
+          <select class="form-select" id="recursoCategoria">
+            <option>Laboratorio</option>
+            <option>Auditorio</option>
+            <option>Equipo</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Capacidad *</label>
+          <input type="text" class="form-input" id="recursoCapacidad" placeholder="Ej: 25 personas">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Ubicación *</label>
+          <input type="text" class="form-input" id="recursoUbicacion" placeholder="Ej: Edificio B, 2do piso">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Descripción</label>
+          <textarea class="form-input" id="recursoDescripcion" placeholder="Descripción del recurso..." style="min-height: 80px; resize: vertical;"></textarea>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn-modal-cancel" onclick="AdminManager.cerrarModalRecurso()">Cancelar</button>
+          <button class="btn-modal-confirm" onclick="AdminManager.guardarRecurso()">Guardar recurso</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* ============================================
+   ADMIN.CSS - Variantes para panel administrativo
+   ============================================ */
+
+/* Sobrescribir colores para admin */
+.admin-theme .nav-item.active {
+  background: var(--admin-light);
+  color: var(--admin-accent);
+  box-shadow: 0 4px 8px #008080;
+}
+
+.admin-theme .nav-item.active i {
+  color: var(--admin-accent);
+}
+
+.admin-theme .search-input:focus {
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 3px #008080;
+}
+
+.admin-theme .filter-pill.active {
+  background: var(--admin-accent);
+  border-color: var(--admin-accent);
+  box-shadow: 0 4px 10px #008080;
+}
+
+.admin-theme .page-btn.active {
+  background: var(--admin-accent);
+  border-color: var(--admin-accent);
+}
+
+.admin-theme .breadcrumb .current {
+  color: var(--admin-accent);
+}
+
+.admin-theme .breadcrumb a:hover {
+  color: var(--admin-accent);
+}
+
+/* Grid de categorías */
+.categories-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 1000px) {
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+}

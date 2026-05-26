@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todas las Reservas | AUREA Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <aside class="sidebar admin-theme" id="sidebar"></aside>
+
+  <main class="main" id="reservasView">
+    <div class="top-bar">
+      <div class="page-title">
+        <h1>Todas las Reservas 
+          <span class="admin-badge"><i data-lucide="shield" width="12" height="12"></i> Admin</span>
+        </h1>
+        <p>Vista global de reservas del sistema</p>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <div class="search-wrapper">
+        <i data-lucide="search"></i>
+        <input type="text" class="search-input" placeholder="Buscar por catedrático o recurso...">
+      </div>
+      <span class="filter-pill active" data-filter="todas">Todas</span>
+      <span class="filter-pill" data-filter="pendientes">Pendientes</span>
+      <span class="filter-pill" data-filter="aprobadas">Aprobadas</span>
+      <span class="filter-pill" data-filter="canceladas">Canceladas</span>
+    </div>
+
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Catedrático</th>
+              <th>Recurso</th>
+              <th>Fecha</th>
+              <th>Horario</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="adminReservasTable"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div class="pagination-info">
+          Mostrando <strong id="adminReservasShowing">0–0</strong> de <strong id="adminReservasTotal">0</strong> reservas
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

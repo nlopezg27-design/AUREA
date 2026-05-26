@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | AUREA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="top-bar">
+      <div class="page-title">
+        <h1>Panel de Control</h1>
+        <p>Bienvenida, Dra. Carmen Ruiz</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="showToast('🔔 Tienes 3 notificaciones')">
+          <i data-lucide="bell" width="20" height="20"></i>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="showToast('⚙️ Configuración')">
+          <i data-lucide="settings" width="20" height="20"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="breadcrumb">
+      <a href="./dashboard.html">Inicio</a>
+      <span>/</span>
+      <span class="current">Dashboard</span>
+    </div>
+
+    <!-- Estadísticas rápidas -->
+    <div class="stats-row">
+      <div class="stat-card" onclick="navigateTo('catalogo.html')">
+        <div class="stat-icon teal"><i data-lucide="box" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number">8</div>
+          <div class="stat-label">Recursos disponibles</div>
+        </div>
+      </div>
+      <div class="stat-card" onclick="navigateTo('mis-reservas.html')">
+        <div class="stat-icon amber"><i data-lucide="clock" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Pendientes</div>
+        </div>
+      </div>
+      <div class="stat-card" onclick="navigateTo('mis-reservas.html')">
+        <div class="stat-icon green"><i data-lucide="check-circle" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Aprobadas</div>
+        </div>
+      </div>
+      <div class="stat-card" onclick="navigateTo('nueva-reserva.html')">
+        <div class="stat-icon blue"><i data-lucide="plus-circle" width="20" height="20"></i></div>
+        <div class="stat-info">
+          <div class="stat-number">Nueva</div>
+          <div class="stat-label">Reserva rápida</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Próximas reservas -->
+    <div class="table-card">
+      <div class="table-header">
+        <h3><i data-lucide="calendar" width="19" height="19" style="color: var(--primary);"></i> Próximas Reservas</h3>
+        <button class="btn-add" onclick="navigateTo('mis-reservas.html')">Ver todas</button>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Curso</th>
+              <th>Fecha</th>
+              <th>Horario</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="dashboardTableBody">
+            <!-- Se llena con JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    // Llenar tabla de próximas reservas
+    document.addEventListener('DOMContentLoaded', () => {
+      const tbody = document.getElementById('dashboardTableBody');
+      const reservas = STORE.reservas.slice(0, 3);
+
+      const badgeClasses = {
+        aprobada: 'badge-success',
+        pendiente: 'badge-warning',
+        cancelada: 'badge-danger'
+      };
+
+      tbody.innerHTML = reservas.map(r => `
+        <tr>
+          <td>
+            <div class="resource-cell">
+              <div class="resource-icon-small">
+                <i data-lucide="box" width="16" height="16"></i>
+              </div>
+              ${r.recursoNombre}
+            </div>
+          </td>
+          <td>${r.curso}</td>
+          <td>${formatDate(r.fecha)}</td>
+          <td>${r.horaInicio} – ${r.horaFin}</td>
+          <td>
+            <span class="badge ${badgeClasses[r.estado]}">
+              <span class="badge-dot"></span>
+              ${capitalize(r.estado)}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
