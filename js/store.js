@@ -35,6 +35,10 @@ const STORE = {
     localStorage.setItem('aurea_store', JSON.stringify(data));
   },
 
+  // ============================================
+  // DATOS POR DEFECTO
+  // ============================================
+
   _defaultRecursos() {
     return [
       {
@@ -243,7 +247,10 @@ const STORE = {
     ];
   },
 
-  // Métodos helper
+  // ============================================
+  // MÉTODOS HELPER
+  // ============================================
+
   getRecursoById(id) {
     return this.recursos.find(r => r.id === parseInt(id));
   },
@@ -260,7 +267,10 @@ const STORE = {
     return this.catedraticos.find(c => c.id === parseInt(id));
   },
 
-  // CRUD Recursos
+  // ============================================
+  // CRUD RECURSOS
+  // ============================================
+
   addRecurso(recurso) {
     const newId = Math.max(...this.recursos.map(r => r.id), 0) + 1;
     recurso.id = newId;
@@ -301,7 +311,10 @@ const STORE = {
     return null;
   },
 
-  // CRUD Reservas
+  // ============================================
+  // CRUD RESERVAS
+  // ============================================
+
   addReserva(reserva) {
     const newId = Math.max(...this.reservas.map(r => r.id), 1000) + 1;
     reserva.id = newId;
@@ -335,12 +348,16 @@ const STORE = {
     return false;
   },
 
-  // CRUD Catedráticos
+  // ============================================
+  // CRUD CATEDRÁTICOS
+  // ============================================
+
   addCatedratico(catedratico) {
     const newId = Math.max(...this.catedraticos.map(c => c.id), 0) + 1;
     catedratico.id = newId;
     catedratico.activo = true;
     catedratico.fechaRegistro = getTodayDate();
+    catedratico.googleId = 'g-usr-' + String(newId).padStart(3, '0');
     catedratico.color = '#' + Math.floor(Math.random()*16777215).toString(16);
     this.catedraticos.push(catedratico);
     this._save();
@@ -357,7 +374,10 @@ const STORE = {
     return null;
   },
 
-  // CRUD Categorías
+  // ============================================
+  // CRUD CATEGORÍAS
+  // ============================================
+
   addCategoria(categoria) {
     const newId = Math.max(...this.categorias.map(c => c.id), 0) + 1;
     categoria.id = newId;
@@ -386,7 +406,10 @@ const STORE = {
     return false;
   },
 
-  // CRUD Motivos
+  // ============================================
+  // CRUD MOTIVOS
+  // ============================================
+
   addMotivo(motivo) {
     this.motivos.push(motivo);
     this._save();
@@ -403,7 +426,10 @@ const STORE = {
     return false;
   },
 
-  // Estadísticas
+  // ============================================
+  // ESTADÍSTICAS
+  // ============================================
+
   getStats() {
     return {
       totalRecursos: this.recursos.length,
@@ -414,11 +440,14 @@ const STORE = {
       reservasCanceladas: this.reservas.filter(r => r.estado === 'cancelada').length,
       totalCatedraticos: this.catedraticos.length,
       catedraticosActivos: this.catedraticos.filter(c => c.activo).length,
-      conflictos: 0 // Para futura implementación
+      conflictos: 0
     };
   },
 
-  // Reiniciar a datos por defecto
+  // ============================================
+  // REINICIAR DATOS
+  // ============================================
+
   reset() {
     localStorage.removeItem('aurea_store');
     this.recursos = this._defaultRecursos();

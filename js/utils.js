@@ -32,13 +32,34 @@ function showToast(message, type = 'info') {
 }
 
 /**
+ * Cierra sesión y redirige al login
+ */
+function logout() {
+  // Mostrar confirmación
+  if (confirm('¿Está seguro de que desea cerrar sesión?')) {
+    // Limpiar datos de sesión (si los hubiera)
+    sessionStorage.removeItem('currentUser');
+    sessionStorage.removeItem('isAuthenticated');
+    
+    // Mostrar mensaje
+    showToast('Sesión cerrada exitosamente', 'success');
+    
+    // Redirigir al login después de una breve pausa
+    setTimeout(() => {
+      window.location.href = isAdminPage() ? '../login.html' : 'login.html';
+    }, 500);
+  }
+}
+
+/**
  * Formatea una fecha ISO a formato legible
  * @param {string} dateString - Fecha en formato ISO
  * @returns {string} Fecha formateada
  */
 function formatDate(dateString) {
+  if (!dateString) return '';
   const options = { year: 'numeric', month: 'short', day: 'numeric' };
-  return new Date(dateString).toLocaleDateString('es-ES', options);
+  return new Date(dateString + 'T00:00:00').toLocaleDateString('es-ES', options);
 }
 
 /**
@@ -74,7 +95,11 @@ function generateId() {
  * @returns {string} Fecha actual
  */
 function getTodayDate() {
-  return new Date().toISOString().split('T')[0];
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 /**
@@ -145,4 +170,3 @@ function debounce(func, wait = 300) {
     timeout = setTimeout(later, wait);
   };
 }
-

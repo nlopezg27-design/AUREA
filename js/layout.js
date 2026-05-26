@@ -4,6 +4,7 @@
 
 /**
  * Detecta si la página actual es de administrador
+ * @returns {boolean} true si está en carpeta admin
  */
 function isAdminPage() {
   return window.location.pathname.includes('/admin/');
@@ -23,9 +24,6 @@ function loadSidebar() {
 
   sidebar.className = admin ? 'sidebar admin-theme' : 'sidebar';
 
-  // Determinar la ruta base según el contexto
-  const basePath = admin ? '' : '';  // Las páginas de usuario están en la raíz
-
   sidebar.innerHTML = `
     <a class="logo-area" href="${admin ? 'dashboard.html' : 'catalogo.html'}">
       <div class="logo-icon">
@@ -42,6 +40,15 @@ function loadSidebar() {
     <nav class="nav-menu">
       ${getNavItems(admin)}
     </nav>
+    
+    <!-- Botón de Logout -->
+    <div style="padding: 0.5rem 0; border-top: 1px solid var(--border-light); margin-top: auto;">
+      <button class="nav-item" onclick="logout()" style="color: #ef4444;">
+        <i data-lucide="log-out" style="color: #ef4444;"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+    
     <div class="sidebar-footer">
       <div class="user-badge ${admin ? 'admin-user' : ''}" onclick="showToast('Perfil de usuario')">
         <div class="avatar ${admin ? 'admin-avatar' : ''}">
@@ -61,6 +68,8 @@ function loadSidebar() {
 
 /**
  * Obtiene los items de navegación según el contexto
+ * @param {boolean} admin - Si es panel admin
+ * @returns {string} HTML de los items de navegación
  */
 function getNavItems(admin) {
   if (admin) {
@@ -91,7 +100,7 @@ function getNavItems(admin) {
     `;
   }
 
-  // Items para usuario normal (están en la raíz, NO en subcarpeta)
+  // Items para usuario normal (catedrático)
   return `
     <button class="nav-item" data-page="catalogo" onclick="navigateTo('catalogo.html')">
       <i data-lucide="layout-grid"></i>
@@ -115,6 +124,7 @@ function getNavItems(admin) {
 
 /**
  * Marca la página actual en el sidebar
+ * @param {boolean} admin - Si es panel admin
  */
 function highlightCurrentPage(admin) {
   const currentPage = window.location.pathname.split('/').pop().replace('.html', '');
@@ -131,6 +141,7 @@ function highlightCurrentPage(admin) {
 
 /**
  * Navega a otra página
+ * @param {string} url - URL de destino
  */
 function navigateTo(url) {
   window.location.href = url;
