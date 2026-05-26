@@ -43,7 +43,7 @@ function loadSidebar() {
       ${getNavItems(admin)}
     </nav>
     <div class="sidebar-footer">
-      <div class="user-badge ${admin ? 'admin-user' : ''}" onclick="showToast('👤 Perfil de usuario')">
+      <div class="user-badge ${admin ? 'admin-user' : ''}" onclick="showToast('Perfil de usuario')">
         <div class="avatar ${admin ? 'admin-avatar' : ''}">
           ${admin ? 'AD' : 'CR'}
         </div>

@@ -23,10 +23,10 @@
         <p>Completa el formulario para solicitar un recurso</p>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" onclick="showToast('🔔 Notificaciones')">
+        <button class="icon-btn" onclick="showToast('Notificaciones')">
           <i data-lucide="bell" width="20" height="20"></i>
         </button>
-        <button class="icon-btn" onclick="showToast('⚙️ Configuración')">
+        <button class="icon-btn" onclick="showToast('Configuración')">
           <i data-lucide="settings" width="20" height="20"></i>
         </button>
       </div>
@@ -227,7 +227,7 @@
           document.getElementById('formRecurso').value = recursoId;
           const recurso = STORE.getRecursoById(recursoId);
           if (recurso) {
-            showToast(`📦 Recurso seleccionado: ${recurso.nombre}`, 'info');
+            showToast(`Recurso seleccionado: ${recurso.nombre}`, 'info');
           }
           this.actualizarResumen();
         }
@@ -268,7 +268,7 @@
         for (const campo of campos) {
           const elemento = document.getElementById(campo.id);
           if (!elemento.value) {
-            showToast(`❌ ${campo.nombre} es obligatorio`, 'error');
+            showToast(`${campo.nombre} es obligatorio`, 'error');
             elemento.focus();
             return false;
           }
@@ -277,7 +277,7 @@
         const horaInicio = document.getElementById('formHoraInicio').value;
         const horaFin = document.getElementById('formHoraFin').value;
         if (horaInicio >= horaFin) {
-          showToast('❌ La hora de fin debe ser posterior a la de inicio', 'error');
+          showToast('La hora de fin debe ser posterior a la de inicio', 'error');
           return false;
         }
 
@@ -303,7 +303,7 @@
         };
 
         const nuevaReserva = STORE.addReserva(reserva);
-        showToast('✅ Reserva creada exitosamente', 'success');
+        showToast('Reserva creada exitosamente', 'success');
 
         // Redirigir a mis reservas después de 1 segundo
         setTimeout(() => {
@@ -320,7 +320,7 @@
         document.getElementById('formHoraFin').value = '';
         document.getElementById('formComentarios').value = '';
         this.actualizarResumen();
-        showToast('🧹 Formulario limpiado', 'info');
+        showToast('Formulario limpiado', 'info');
       }
     };
 

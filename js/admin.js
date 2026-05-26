@@ -268,11 +268,11 @@ const AdminManager = {
     if (id) {
       // Editar
       STORE.updateRecurso(id, data);
-      showToast('✅ Recurso actualizado exitosamente', 'success');
+      showToast('Recurso actualizado exitosamente', 'success');
     } else {
       // Nuevo
       STORE.addRecurso(data);
-      showToast('✅ Recurso creado exitosamente', 'success');
+      showToast('Recurso creado exitosamente', 'success');
     }
 
     this.cerrarModalRecurso();
@@ -284,7 +284,7 @@ const AdminManager = {
     const recurso = STORE.toggleRecurso(id);
     if (recurso) {
       showToast(
-        recurso.activo ? '✅ Recurso activado' : '⚠️ Recurso desactivado',
+        recurso.activo ? 'Recurso activado' : 'Recurso desactivado',
         recurso.activo ? 'success' : 'warning'
       );
       this.renderizarRecursos();
@@ -302,7 +302,7 @@ const AdminManager = {
 
     if (confirm(`¿Está seguro de eliminar "${recurso.nombre}"? Esta acción no se puede deshacer.`)) {
       STORE.deleteRecurso(id);
-      showToast('🗑️ Recurso eliminado permanentemente', 'error');
+      showToast('Recurso eliminado permanentemente', 'error');
       this.renderizarRecursos();
       this.cargarEstadisticasDashboard();
     }
@@ -395,8 +395,8 @@ const AdminManager = {
     const reserva = STORE.updateReservaEstado(id, estado);
     if (reserva) {
       const mensajes = {
-        aprobada: '✅ Reserva aprobada exitosamente',
-        cancelada: '❌ Reserva rechazada'
+        aprobada: 'Reserva aprobada exitosamente',
+        cancelada: 'Reserva rechazada'
       };
       showToast(mensajes[estado], estado === 'aprobada' ? 'success' : 'error');
       this.renderizarReservas();
@@ -408,14 +408,14 @@ const AdminManager = {
     const reserva = STORE.reservas.find(r => r.id === id);
     if (reserva) {
       const detalles = `
-        📋 Reserva #${reserva.id}
-        📦 Recurso: ${reserva.recursoNombre}
-        👤 Usuario: ${reserva.usuario}
-        📚 Curso: ${reserva.curso}
-        🏷️ Motivo: ${reserva.motivo}
-        📅 Fecha: ${formatDate(reserva.fecha)}
-        🕐 Horario: ${reserva.horaInicio} – ${reserva.horaFin}
-        📊 Estado: ${capitalize(reserva.estado)}
+        Reserva #${reserva.id}
+        Recurso: ${reserva.recursoNombre}
+        Usuario: ${reserva.usuario}
+        Curso: ${reserva.curso}
+        Motivo: ${reserva.motivo}
+        Fecha: ${formatDate(reserva.fecha)}
+        Horario: ${reserva.horaInicio} – ${reserva.horaFin}
+        Estado: ${capitalize(reserva.estado)}
       `;
       alert(detalles);
     }

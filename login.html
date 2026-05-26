@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/global.css">
   <style>
     .login-container {
@@ -59,8 +60,15 @@
       align-items: center;
       justify-content: center;
       margin: 0 auto 2rem;
-      font-size: 3.5rem;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      padding: 15px;
+    }
+
+    .branding-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .branding-content h1 {
@@ -219,6 +227,25 @@
       color: var(--primary-dark);
     }
 
+    /* Estilos para iconos de Font Awesome */
+    .branding-logo i {
+      font-size: 3.5rem;
+      color: white;
+    }
+
+    .toggle-password i {
+      font-size: 1.1rem;
+    }
+
+    .test-credentials i {
+      margin-right: 0.25rem;
+      color: var(--primary);
+    }
+
+    .forgot-password i {
+      margin-right: 0.25rem;
+    }
+
     @media (max-width: 768px) {
       .login-container {
         grid-template-columns: 1fr;
@@ -234,7 +261,9 @@
     <!-- Panel izquierdo: Branding -->
     <div class="login-branding">
       <div class="branding-content">
-        <div class="branding-logo">📚</div>
+        <div class="branding-logo">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
         <h1>AUREA</h1>
         <p>Sistema de Gestión de Recursos Académicos e Institucionales</p>
       </div>
@@ -270,7 +299,7 @@
               required
             >
             <button type="button" class="toggle-password" onclick="togglePassword()">
-              👁️
+              <i class="fa-solid fa-eye"></i>
             </button>
           </div>
 
@@ -279,7 +308,9 @@
               <input type="checkbox" checked>
               Recordarme
             </label>
-            <a href="#" class="forgot-password" onclick="showToast('🔑 Función en desarrollo')">¿Olvidó su contraseña?</a>
+            <a href="#" class="forgot-password" onclick="showToast('Función en desarrollo')">
+              <i class="fa-solid fa-key"></i> ¿Olvidó su contraseña?
+            </a>
           </div>
 
           <button type="submit" class="btn-login">Iniciar Sesión</button>
@@ -287,7 +318,8 @@
 
         <div class="test-credentials">
           <strong>Credenciales de prueba:</strong><br>
-          👤 Usuario: <strong>admin</strong> | Contraseña: <strong>admin123</strong>
+          <i class="fa-solid fa-user"></i> Usuario: <strong>admin</strong> | 
+          <i class="fa-solid fa-lock"></i> Contraseña: <strong>admin123</strong>
         </div>
       </div>
     </div>
@@ -299,35 +331,43 @@
   <script>
     function togglePassword() {
       const input = document.getElementById('password');
-      input.type = input.type === 'password' ? 'text' : 'password';
+      const icon = document.querySelector('.toggle-password i');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-solid fa-eye';
+      }
     }
 
-  function handleLogin(e) {
-    e.preventDefault();
-    
-    const username = document.getElementById('username').value;
-    const password = document.getElementById('password').value;
+    function handleLogin(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
 
-    if (!username || !password) {
-      showToast('❌ Complete todos los campos', 'error');
-      return;
-    }
+      if (!username || !password) {
+        showToast('Complete todos los campos', 'error');
+        return;
+      }
 
-    // Simular autenticación
-    if (username === 'admin' && password === 'admin123') {
-      showToast('✅ Inicio de sesión exitoso', 'success');
-      setTimeout(() => {
-        window.location.href = 'catalogo.html';  // ✅ Ruta correcta (misma carpeta)
-      }, 800);
-    } else if (username === 'admin' && password === 'admin') {
-      showToast('🔐 Accediendo como administrador', 'success');
-      setTimeout(() => {
-        window.location.href = 'admin/dashboard.html';  // ✅ Ruta correcta (subcarpeta admin)
-      }, 800);
-    } else {
-      showToast('❌ Credenciales inválidas', 'error');
+      // Simular autenticación
+      if (username === 'admin' && password === 'admin123') {
+        showToast('Inicio de sesión exitoso', 'success');
+        setTimeout(() => {
+          window.location.href = 'catalogo.html';
+        }, 800);
+      } else if (username === 'admin' && password === 'admin') {
+        showToast('Accediendo como administrador', 'success');
+        setTimeout(() => {
+          window.location.href = 'admin/dashboard.html';
+        }, 800);
+      } else {
+        showToast('Credenciales inválidas', 'error');
+      }
     }
-  }
- </script>
+  </script>
 </body>
 </html>

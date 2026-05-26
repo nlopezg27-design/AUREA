@@ -105,7 +105,7 @@ function renderizarCatalogo(recursos) {
 function verRecurso(id) {
   const recurso = STORE.getRecursoById(id);
   if (recurso) {
-    showToast(`📋 ${recurso.nombre} - ${recurso.ubicacion}`, 'info');
+    showToast(`${recurso.nombre} - ${recurso.ubicacion}`, 'info');
   }
 }
 
@@ -113,7 +113,6 @@ function verRecurso(id) {
  * Redirige al formulario de reserva con el recurso preseleccionado
  */
 function reservarRecurso(id) {
-  // ✅ CORREGIDO: nueva-reserva.html está en la misma carpeta que catalogo.html
   window.location.href = `nueva-reserva.html?recurso=${id}`;
 }
 

@@ -29,7 +29,7 @@ const CalendarioManager = {
   irAHoy() {
     this.currentWeekStart = getMondayOfCurrentWeek();
     this.renderizar();
-    showToast('📅 Semana actual');
+    showToast('Semana actual');
   },
 
   /**
@@ -173,7 +173,7 @@ const CalendarioManager = {
         <span class="block-time">${reserva.horaInicio} – ${reserva.horaFin}</span>
       `;
       block.onclick = () => {
-        showToast(`📋 Reserva #${reserva.id}: ${reserva.recursoNombre} - ${reserva.curso}`, 'info');
+        showToast(`Reserva #${reserva.id}: ${reserva.recursoNombre} - ${reserva.curso}`, 'info');
       };
 
       dayColumn.appendChild(block);
