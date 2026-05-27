@@ -2,6 +2,53 @@
 // UTILS.JS - Utilidades globales
 // ============================================
 
+// ============================================
+// GESTIÓN DE SESIÓN
+// ============================================
+
+const Session = {
+  /**
+   * Guarda la sesión del usuario en localStorage
+   * @param {Object} user - Datos del usuario { username, name, role }
+   */
+  login(user) {
+    const session = {
+      username: user.username,
+      name: user.name,
+      role: user.role,
+      loginTime: new Date().toISOString()
+    };
+    localStorage.setItem('aurea_session', JSON.stringify(session));
+  },
+
+  /**
+   * Cierra sesión eliminando los datos de localStorage
+   */
+  logout() {
+    localStorage.removeItem('aurea_session');
+  },
+
+  /**
+   * Verifica si hay sesión activa
+   * @returns {boolean}
+   */
+  isAuthenticated() {
+    return localStorage.getItem('aurea_session') !== null;
+  },
+
+  /**
+   * Obtiene los datos del usuario actual
+   * @returns {Object|null}
+   */
+  getUser() {
+    const data = localStorage.getItem('aurea_session');
+    return data ? JSON.parse(data) : null;
+  }
+};
+
+// Exponer globalmente
+window.Session = Session;
+
 /**
  * Muestra un toast de notificación
  * @param {string} message - Mensaje a mostrar
@@ -35,20 +82,32 @@ function showToast(message, type = 'info') {
  * Cierra sesión y redirige al login
  */
 function logout() {
-  // Mostrar confirmación
   if (confirm('¿Está seguro de que desea cerrar sesión?')) {
-    // Limpiar datos de sesión (si los hubiera)
-    sessionStorage.removeItem('currentUser');
-    sessionStorage.removeItem('isAuthenticated');
+    // Limpiar sesión del localStorage
+    Session.logout();
     
     // Mostrar mensaje
     showToast('Sesión cerrada exitosamente', 'success');
     
     // Redirigir al login después de una breve pausa
     setTimeout(() => {
-      window.location.href = isAdminPage() ? '../login.html' : 'login.html';
+      const loginUrl = window.location.pathname.includes('/admin/') ? '../login.html' : 'login.html';
+      window.location.href = loginUrl;
     }, 500);
   }
+}
+
+/**
+ * Protege una página - redirige a login si no hay sesión
+ * Llamar al inicio de cada página protegida
+ */
+function requireAuth() {
+  if (!Session.isAuthenticated()) {
+    const loginUrl = window.location.pathname.includes('/admin/') ? '../login.html' : 'login.html';
+    window.location.href = loginUrl;
+    return false;
+  }
+  return true;
 }
 
 /**
