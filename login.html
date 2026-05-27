@@ -318,8 +318,8 @@
 
         <div class="test-credentials">
           <strong>Credenciales de prueba:</strong><br>
-          <i class="fa-solid fa-user"></i> Usuario: <strong>admin</strong> | 
-          <i class="fa-solid fa-lock"></i> Contraseña: <strong>admin123</strong>
+          <i class="fa-solid fa-user-shield"></i> Admin: <strong>admin</strong> / <strong>admin123</strong><br>
+          <i class="fa-solid fa-chalkboard-user"></i> Profesor: <strong>profesor</strong> / <strong>profesor123</strong>
         </div>
       </div>
     </div>
@@ -342,10 +342,22 @@
       }
     }
 
+    // Usuarios válidos del sistema
+    const USERS = [
+      { username: 'admin', password: 'admin123', name: 'Admin Sistema', role: 'admin' },
+      { username: 'profesor', password: 'profesor123', name: 'Dra. Carmen Ruiz', role: 'profesor' }
+    ];
+
+    // Redirigir si ya hay sesión activa
+    if (Session.isAuthenticated()) {
+      const user = Session.getUser();
+      window.location.href = user.role === 'admin' ? 'admin/dashboard.html' : 'catalogo.html';
+    }
+
     function handleLogin(e) {
       e.preventDefault();
       
-      const username = document.getElementById('username').value;
+      const username = document.getElementById('username').value.trim();
       const password = document.getElementById('password').value;
 
       if (!username || !password) {
@@ -353,16 +365,16 @@
         return;
       }
 
-      // Simular autenticación
-      if (username === 'admin' && password === 'admin123') {
+      // Buscar usuario válido
+      const user = USERS.find(u => u.username === username && u.password === password);
+
+      if (user) {
+        // Guardar sesión
+        Session.login(user);
+
         showToast('Inicio de sesión exitoso', 'success');
         setTimeout(() => {
-          window.location.href = 'catalogo.html';
-        }, 800);
-      } else if (username === 'admin' && password === 'admin') {
-        showToast('Accediendo como administrador', 'success');
-        setTimeout(() => {
-          window.location.href = 'admin/dashboard.html';
+          window.location.href = user.role === 'admin' ? 'admin/dashboard.html' : 'catalogo.html';
         }, 800);
       } else {
         showToast('Credenciales inválidas', 'error');

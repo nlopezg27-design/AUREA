@@ -17,6 +17,12 @@ function loadSidebar() {
   const sidebar = document.getElementById('sidebar');
   if (!sidebar) return;
 
+  // Obtener datos del usuario de la sesión
+  const user = Session.getUser();
+  const userName = user ? user.name : 'Usuario';
+  const userRole = user ? (user.role === 'admin' ? 'Administrador' : 'Catedrática') : '';
+  const userInitials = user ? user.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() : 'U';
+
   const admin = isAdminPage();
   const accentColor = admin ? 'var(--admin-accent)' : 'var(--primary)';
   const subtitle = admin ? 'Panel Admin' : 'Recursos Académicos';
@@ -52,11 +58,11 @@ function loadSidebar() {
     <div class="sidebar-footer">
       <div class="user-badge ${admin ? 'admin-user' : ''}" onclick="showToast('Perfil de usuario')">
         <div class="avatar ${admin ? 'admin-avatar' : ''}">
-          ${admin ? 'AD' : 'CR'}
+          ${userInitials}
         </div>
         <div class="user-info">
-          <p>${admin ? 'Admin Sistema' : 'Dra. Carmen Ruiz'}</p>
-          <small class="${admin ? 'admin-role' : ''}">${admin ? 'Administrador' : 'Catedrática'}</small>
+          <p>${userName}</p>
+          <small class="${admin ? 'admin-role' : ''}">${userRole}</small>
         </div>
       </div>
     </div>
@@ -173,6 +179,9 @@ function setupCommonEvents() {
 
 // Inicializar al cargar la página
 document.addEventListener('DOMContentLoaded', () => {
+  // Verificar autenticación antes de cargar la página
+  if (!requireAuth()) return;
+  
   loadSidebar();
   setupCommonEvents();
 

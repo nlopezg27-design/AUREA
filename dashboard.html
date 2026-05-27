@@ -19,7 +19,7 @@
     <div class="top-bar">
       <div class="page-title">
         <h1>Panel de Control</h1>
-        <p>Bienvenida, Dra. Carmen Ruiz</p>
+        <p id="welcomeText">Bienvenido/a</p>
       </div>
       <div class="top-actions">
         <button class="icon-btn" onclick="showToast('Tienes 3 notificaciones')">
@@ -103,6 +103,12 @@
   <script>
     // Llenar tabla de próximas reservas
     document.addEventListener('DOMContentLoaded', () => {
+      // Mostrar nombre del usuario
+      const user = Session.getUser();
+      if (user) {
+        document.getElementById('welcomeText').textContent = `Bienvenido/a, ${user.name}`;
+      }
+
       const tbody = document.getElementById('dashboardTableBody');
       const reservas = STORE.reservas.slice(0, 3);
 
